@@ -1,0 +1,13 @@
+# Credenciales locales
+config/config.local.php
+
+# Nunca subir llaves ni paquetes descargados
+*.key
+*.zip
+*_private*
+
+# Editor / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

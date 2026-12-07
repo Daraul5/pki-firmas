@@ -1,0 +1,21 @@
+# Blueprint de Render: crea el servicio web automáticamente desde el repositorio.
+# Los valores con "sync: false" se capturan en el panel de Render (no se suben a Git).
+services:
+  - type: web
+    name: pki-firmas
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: PKI_DB_HOST
+        sync: false
+      - key: PKI_DB_USER
+        sync: false
+      - key: PKI_DB_PASS
+        sync: false
+      - key: PKI_DB_PORT
+        value: "4000"
+      - key: PKI_DB_NAME
+        value: pki_firmas_db
+      - key: PKI_DB_SSL
+        value: "true"

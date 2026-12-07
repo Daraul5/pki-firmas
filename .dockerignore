@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+render.yaml
+docs
+config/config.local.php
+*.key
+*.zip
+*.md

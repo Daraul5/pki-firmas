@@ -1,0 +1,18 @@
+digraph Clases {
+  graph [rankdir=BT, fontname="Helvetica", pad=0.3, nodesep=0.5, ranksep=0.8, label="Diagrama de clases · App\\Pki", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [arrowhead=empty, color="#1b3a5c"];
+  FE [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+  <tr><td bgcolor="#1b3a5c"><font color="white"><i>«abstract»</i><br/><b>FirmaElectronica</b></font></td></tr>
+  <tr><td align="left" balign="left">+ DIGEST_ALG = 'sha512'<br/>+ PRIVATE_KEY_BITS = 2048<br/>+ DIAS_VIGENCIA = 1825<br/># DN_FIJO: array<br/># dn: array<br/># privateKey: string<br/># publicKey: string<br/># certificate: string</td></tr>
+  <tr><td align="left" balign="left">+ <u>desdeCertificado(pem): static</u><br/>+ getDn() / setDatosTitular(cn, ou, correo)<br/>+ getCommonName() / getCorreo() / getUnidadOrganizacional()<br/>+ getPublicKey() / getCertificate() / setCertificate(pem)<br/># getPrivateKey() / setPrivateKey(pem)<br/>+ getNumeroSerie() / getNombreEmisor()<br/>+ getValidoDesde() / getValidoHasta() / estaVigente()<br/>+ generarParLlaves(): void<br/># crearCsr(): OpenSSLCertificateSigningRequest<br/>+ exportarArchivosZip(): string<br/>+ verificarFirmaDoc(cadena, firmaHex): bool<br/>+ destruirLlavePrivada(): void<br/>+ <i>emitirCertificado(): void</i><br/># <i>prefijoArchivos(): string</i><br/># <i>seccionExtensiones(): string</i></td></tr></table>>];
+  AD [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+  <tr><td bgcolor="#2e6b4f"><font color="white"><b>FirmaElectronicaAdmin</b></font></td></tr>
+  <tr><td align="left" balign="left">+ emitirCertificado(): void  (autofirmado)<br/>+ validarCadena(FirmaElectronicaUser): array</td></tr></table>>];
+  US [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+  <tr><td bgcolor="#7a4b14"><font color="white"><b>FirmaElectronicaUser</b></font></td></tr>
+  <tr><td align="left" balign="left">- adminCert: string<br/>- adminPrivKey: string</td></tr>
+  <tr><td align="left" balign="left">+ setAdminCredentials(cert, llave): void<br/>+ getAdminCert(): string<br/>+ emitirCertificado(): void  (firmado por CA)<br/>+ firmarDocumento(cadena, llave): string (hex)<br/>+ destruirLlavePrivada(): void  «override»</td></tr></table>>];
+  AD -> FE; US -> FE;
+  AD -> US [arrowhead=open, style=dashed, label=" valida", fontsize=9, fontname="Helvetica"];
+}

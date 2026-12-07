@@ -1,0 +1,27 @@
+# Configuración OpenSSL propia del proyecto.
+# Se pasa explícitamente a openssl_* mediante la opción 'config' para que el
+# sistema funcione igual en Linux, macOS y Windows (XAMPP/Laragon) sin depender
+# del openssl.cnf del sistema operativo.
+
+[ req ]
+distinguished_name = req_distinguished_name
+string_mask        = utf8only
+utf8               = yes
+prompt             = no
+
+[ req_distinguished_name ]
+# Vacío: el DN se proporciona desde PHP (openssl_csr_new).
+
+# Extensiones del certificado RAÍZ (Administrador / Autoridad Certificadora)
+[ v3_ca ]
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign, digitalSignature
+subjectKeyIdentifier   = hash
+
+# Extensiones del certificado de USUARIO (firmado por el Administrador)
+[ usr_cert ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature, nonRepudiation
+extendedKeyUsage       = emailProtection, clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid, issuer

@@ -1,0 +1,51 @@
+digraph EER {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.5, ranksep=1.1, label="Diagrama EER · pki_firmas_db", labelloc=t, fontsize=18];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#1b3a5c", arrowhead=crow, arrowtail=tee, dir=both];
+  ac [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1b3a5c" colspan="3"><font color="white"><b>autoridad_certificadora</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id_admin</td><td align="left">INT AI</td></tr>
+    <tr><td></td><td align="left">nombre_comun</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">unidad_organizacional</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">correo</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">certificado_pem</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">numero_serie</td><td align="left">VARCHAR(64)</td></tr>
+    <tr><td></td><td align="left">fecha_emision</td><td align="left">DATETIME</td></tr>
+    <tr><td></td><td align="left">fecha_expiracion</td><td align="left">DATETIME</td></tr>
+    <tr><td></td><td align="left">activo</td><td align="left">TINYINT(1)</td></tr></table>>];
+  us [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#5b3a8c" colspan="3"><font color="white"><b>usuarios</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id_usuario</td><td align="left">INT AI</td></tr>
+    <tr><td></td><td align="left">nombre_comun</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">unidad_organizacional</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td><b>UQ</b></td><td align="left">correo</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">fecha_alta</td><td align="left">TIMESTAMP</td></tr></table>>];
+  cu [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#2e6b4f" colspan="3"><font color="white"><b>certificados_usuario</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id_certificado</td><td align="left">INT AI</td></tr>
+    <tr><td><b>FK</b></td><td align="left">id_usuario</td><td align="left">INT</td></tr>
+    <tr><td><b>FK</b></td><td align="left">id_admin_emisor</td><td align="left">INT</td></tr>
+    <tr><td></td><td align="left">certificado_pem</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">numero_serie</td><td align="left">VARCHAR(64)</td></tr>
+    <tr><td></td><td align="left">fecha_emision</td><td align="left">DATETIME</td></tr>
+    <tr><td></td><td align="left">fecha_expiracion</td><td align="left">DATETIME</td></tr>
+    <tr><td></td><td align="left">vigente</td><td align="left">TINYINT(1)</td></tr></table>>];
+  se [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#7a4b14" colspan="3"><font color="white"><b>solicitudes_empleo</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id_solicitud</td><td align="left">INT AI</td></tr>
+    <tr><td><b>FK</b></td><td align="left">id_admin_referencia</td><td align="left">INT</td></tr>
+    <tr><td><b>FK</b></td><td align="left">id_usuario</td><td align="left">INT NULL</td></tr>
+    <tr><td></td><td align="left">nombre_solicitante</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">correo_solicitante</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">puesto_solicitado</td><td align="left">VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">experiencia</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">pretension_salarial</td><td align="left">DECIMAL(12,2)</td></tr>
+    <tr><td></td><td align="left">cadena_original</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">firma_hex</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">certificado_usuario_pem</td><td align="left">TEXT</td></tr>
+    <tr><td></td><td align="left">fecha_registro</td><td align="left">TIMESTAMP</td></tr></table>>];
+  ac -> cu [label="emite 1:N"];
+  us -> cu [label="posee 1:N"];
+  ac -> se [label="referencia 1:N"];
+  us -> se [label="envía 1:N"];
+}
